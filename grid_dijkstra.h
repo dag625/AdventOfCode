@@ -20,7 +20,7 @@ namespace aoc {
      *          return cost;
      *      }
      *      else {
-     *          returm std::nullopt;
+     *          return std::nullopt;
      *      }
      * }
      */

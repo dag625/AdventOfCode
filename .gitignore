@@ -5,3 +5,4 @@
 /.vs/
 .idea
 /CMakeSettings.json
+/days_needing_updates.txt
