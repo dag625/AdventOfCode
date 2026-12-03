@@ -205,7 +205,7 @@ namespace aoc {
             std::size_t m_idx;
             [[nodiscard]] bool is_end() const { return m_grid == nullptr || m_idx >= m_grid->size(); }
         public:
-            using difference_type = decltype(std::declval<std::size_t>() - std::declval<std::size_t>());
+            using difference_type = decltype(std::declval<std::ptrdiff_t>() - std::declval<std::ptrdiff_t>());
             using value_type = position;
             using pointer = position*;
             using reference = position;
@@ -241,8 +241,10 @@ namespace aoc {
             position_iterator operator-(int n) const noexcept { auto retval = *this; retval -= n; return retval; }
             position operator[](int n) const { return *(*this + n); }
 
-            difference_type operator-(const position_iterator& rhs) const noexcept { if (m_grid != rhs.m_grid) { return 0; } return m_idx - rhs.m_idx; }
+            difference_type operator-(const position_iterator& rhs) const noexcept { if (m_grid != rhs.m_grid) { return 0; } return static_cast<std::ptrdiff_t>(m_idx) - static_cast<std::ptrdiff_t>(rhs.m_idx); }
         };
+
+        static_assert(std::bidirectional_iterator<position_iterator>);
 
         class position_list {
             const grid* m_grid;
@@ -253,6 +255,8 @@ namespace aoc {
             [[nodiscard]] position_iterator end() const noexcept { return position_iterator{*m_grid, m_grid->size()}; }
             [[nodiscard]] std::size_t size() const noexcept { return m_grid->size(); }
         };
+
+        static_assert(std::ranges::range<position_list>);
 
         [[nodiscard]] position_list list_positions() const noexcept { return position_list{*this}; }
 

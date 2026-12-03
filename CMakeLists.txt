@@ -276,7 +276,8 @@ add_executable(AdventOfCode
         int128.h
         2018/day15.cpp
         2026/day1.cpp
-        2026/day2.cpp)
+        2026/day2.cpp
+        2026/day3.cpp)
 target_include_directories(AdventOfCode PRIVATE "${CMAKE_CURRENT_LIST_DIR}" "${CMAKE_CURRENT_LIST_DIR}/boost/include")
 target_compile_definitions(AdventOfCode PRIVATE BOOST_IOSTREAMS_NO_LIB)
 target_link_libraries(AdventOfCode PRIVATE OpenSSL::SSL fmt)

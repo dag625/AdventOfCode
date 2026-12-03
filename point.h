@@ -41,6 +41,14 @@ namespace aoc {
             dy -= v;
             return *this;
         }
+
+        [[nodiscard]] velocity rot_l() const noexcept {
+            return {-dy, dx};
+        }
+
+        [[nodiscard]] velocity rot_r() const noexcept {
+            return {dy, -dx};
+        }
     };
 
     struct position {
