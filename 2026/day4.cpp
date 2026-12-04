@@ -31,7 +31,7 @@ namespace {
         const auto num_iters = static_cast<int>(std::ceil(static_cast<float>(code.size()) / static_cast<float>(length)));
         for (int i = 1; i < num_iters; ++i) {
             for (int j = 0; j < length && j + i * length < code.size(); ++j) {
-            const int c = j + i * length;
+                const int c = j + i * length;
                 if (instr[j] == '?' && code[c] != '?') {
                     instr[j] = code[c];
                 }
