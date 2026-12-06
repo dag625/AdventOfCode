@@ -5,6 +5,8 @@
 #ifndef ADVENTOFCODE_POINT_FMT_H
 #define ADVENTOFCODE_POINT_FMT_H
 
+#include "point.h"
+
 #include <format>
 
 template <>
