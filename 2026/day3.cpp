@@ -116,7 +116,6 @@ namespace {
         const auto input = get_input(lines);
         int num_squares = count_rotated_squares(input);
         return std::to_string(num_squares);
-        //489 too low
     }
 
     aoc::registration r{2026, 3, part_1, part_2};

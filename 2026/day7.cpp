@@ -230,7 +230,7 @@ namespace {
         std::sort(input.begin(), input.end());
         locator loc{input};
         const auto pos = loc.find("SHOVEL");
-        return std::format("{}", pos);
+        return std::format("{:,}", pos);
     }
 
     /************************* Part 2 *************************/
@@ -249,7 +249,7 @@ namespace {
         const auto shovel = to_pos(find_values_for_name(x_eqs, y_eqs, "SHOVEL", names));
         const auto x      = to_pos(find_values_for_name(x_eqs, y_eqs, "X", names));
 
-        return std::format("{}", x);
+        return std::format("{:,}", x);
     }
 
     aoc::registration r{2026, 7, part_1, part_2};

@@ -9,35 +9,80 @@
 
 #include <format>
 
-template <>
-struct std::formatter<aoc::position> {
-    constexpr auto parse(std::format_parse_context& ctx) {
+class point_formatter_base {
+    char open_paren = '\0';
+    char close_paren = '\0';
+    bool space_between = true;
+public:
+    constexpr auto parse(std::format_parse_context& ctx, std::string_view type_name) {
         auto it = ctx.begin();
-        if (it != ctx.end() && *it != '}') {
-            throw std::format_error{"Invalid format specifier for Point"};
+        for (; it != ctx.end() && *it != '}'; ++it) {
+            if (*it == ',') {
+                space_between = false;
+            }
+            else if (*it == 'p') {
+                open_paren = '(';
+                close_paren = ')';
+            }
+            else if (*it == 's') {
+                open_paren = '[';
+                close_paren = ']';
+            }
+            else if (*it == 'a') {
+                open_paren = '<';
+                close_paren = '>';
+            }
+            else if (*it == 'b') {
+                open_paren = '{';
+                close_paren = '}';
+            }
+            else {
+                throw std::format_error{std::format("Invalid format specifier character '{}' for {}.", *it, type_name)};
+            }
         }
         return it;
     }
 
     // Format the object (runtime)
-    auto format(const aoc::position& p, std::format_context& ctx) const {
-        return std::format_to(ctx.out(), "{},{}", p.x, p.y);
+    auto format(const int x, const int y, std::format_context& ctx) const {
+        if (open_paren != '\0') {
+            if (space_between) {
+                return std::format_to(ctx.out(), "{}{}, {}{}", open_paren, x, y, close_paren);
+            }
+            else {
+                return std::format_to(ctx.out(), "{}{},{}{}", open_paren, x, y, close_paren);
+            }
+        }
+        else {
+            if (space_between) {
+                return std::format_to(ctx.out(), "{}, {}", x, y);
+            }
+            else {
+                return std::format_to(ctx.out(), "{},{}", x, y);
+            }
+        }
     }
 };
 
 template <>
-struct std::formatter<aoc::velocity> {
+struct std::formatter<aoc::position> : public point_formatter_base {
     constexpr auto parse(std::format_parse_context& ctx) {
-        auto it = ctx.begin();
-        if (it != ctx.end() && *it != '}') {
-            throw std::format_error{"Invalid format specifier for Point"};
-        }
-        return it;
+        return point_formatter_base::parse(ctx, "position");
     }
 
-    // Format the object (runtime)
+    auto format(const aoc::position& p, std::format_context& ctx) const {
+        return point_formatter_base::format(p.x, p.y, ctx);
+    }
+};
+
+template <>
+struct std::formatter<aoc::velocity> : public point_formatter_base {
+    constexpr auto parse(std::format_parse_context& ctx) {
+        return point_formatter_base::parse(ctx, "velocity");
+    }
+
     auto format(const aoc::velocity& p, std::format_context& ctx) const {
-        return std::format_to(ctx.out(), "{},{}", p.dx, p.dy);
+        return point_formatter_base::format(p.dx, p.dy, ctx);
     }
 };
 
