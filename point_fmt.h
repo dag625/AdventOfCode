@@ -21,7 +21,7 @@ struct std::formatter<aoc::position> {
 
     // Format the object (runtime)
     auto format(const aoc::position& p, std::format_context& ctx) const {
-        return std::format_to(ctx.out(), "{}, {}", p.x, p.y);
+        return std::format_to(ctx.out(), "{},{}", p.x, p.y);
     }
 };
 
@@ -37,7 +37,7 @@ struct std::formatter<aoc::velocity> {
 
     // Format the object (runtime)
     auto format(const aoc::velocity& p, std::format_context& ctx) const {
-        return std::format_to(ctx.out(), "{}, {}", p.dx, p.dy);
+        return std::format_to(ctx.out(), "{},{}", p.dx, p.dy);
     }
 };
 
