@@ -40,7 +40,7 @@ namespace aoc {
 
         bool operator==(const grid<T>& rhs) const { return m_num_cols == rhs.m_num_cols && std::equal(m_data.begin(), m_data.end(), rhs.m_data.begin(), rhs.m_data.end()); }
 
-        const std::vector<T>& data() const { return m_data; }
+        [[nodiscard]] const std::vector<T>& data() const { return m_data; }
 
         [[nodiscard]] std::optional<position> wrap(position p) const noexcept {
             if (p.x < 0 || p.x >= m_num_rows) {
@@ -103,6 +103,32 @@ namespace aoc {
         [[nodiscard]] bool in(position p) const noexcept {
             return p.x >= 0 && p.x < m_num_rows &&
                 p.y >= 0 && p.y < m_num_cols;
+        }
+
+        [[nodiscard]] position increment(const position p) const noexcept {
+            position retval = p;
+            ++retval.y;
+            if (retval.y >= m_num_cols) {
+                retval.y = 0;
+                ++retval.x;
+                if (retval.x >= m_num_rows) {
+                    retval.x = 0;
+                }
+            }
+            return retval;
+        }
+
+        [[nodiscard]] position decrement(const position p) const noexcept {
+            position retval = p;
+            --retval.y;
+            if (retval.y < 0) {
+                retval.y = m_num_cols - 1;
+                --retval.x;
+                if (retval.x < 0) {
+                    retval.x = m_num_rows - 1;
+                }
+            }
+            return retval;
         }
 
         [[nodiscard]] std::size_t num_rows() const noexcept { return m_num_rows; }
@@ -260,6 +286,47 @@ namespace aoc {
 
         [[nodiscard]] position_list list_positions() const noexcept { return position_list{*this}; }
 
+        template <std::predicate<T> F>
+        [[nodiscard]] std::optional<std::pair<position_iterator, T>> next_where(F&& pred, position_iterator begin, const position_iterator& end) const {
+            while (begin != end) {
+                auto val = at(*begin);
+                if (pred(val)) {
+                    return std::pair{begin, std::move(val)};
+                }
+                ++begin;
+            }
+            return std::nullopt;
+        }
+
+        template <std::predicate<T> F>
+        [[nodiscard]] std::optional<std::pair<position_iterator, T>> next_where(F&& pred, position_iterator begin) const {
+            return next_where(std::forward<F>(pred), begin, list_positions().end());
+        }
+
+        template <std::predicate<T> F>
+        [[nodiscard]] std::optional<std::pair<position_iterator, T>> next_where(F&& pred) const {
+            position_iterator begin = list_positions().begin();
+            return next_where(std::forward<F>(pred), begin, list_positions().end());
+        }
+
+        template <std::predicate<T> F>
+        [[nodiscard]] std::optional<std::pair<position, T>> next_position_where(F&& pred, position begin) const {
+            while (in(begin)) {
+                auto val = at(begin);
+                if (pred(val)) {
+                    return std::pair{begin, std::move(val)};
+                }
+                begin = increment(begin);
+            }
+            return std::nullopt;
+        }
+
+        template <std::predicate<T> F>
+        [[nodiscard]] std::optional<std::pair<position, T>> next_position_where(F&& pred) const {
+            position begin{};
+            return next_position_where(std::forward<F>(pred), begin);
+        }
+
         void erase_row(std::size_t row_idx) {
             if (row_idx < num_rows()) {
                 m_data.erase(m_data.begin() + row_idx * m_num_cols, m_data.begin() + (row_idx + 1) * m_num_cols);
@@ -320,6 +387,9 @@ namespace aoc {
             }
             return m_data[row * m_num_cols + col];
         }
+
+        T& operator[](int x, int y) noexcept { return m_data[x * m_num_cols + y]; }
+        [[nodiscard]] T operator[](int x, int y) const noexcept { return m_data[x * m_num_cols + y]; }
 
         T& operator[](position p) noexcept { return m_data[p.x * m_num_cols + p.y]; }
         [[nodiscard]] T operator[](position p) const noexcept { return m_data[p.x * m_num_cols + p.y]; }
