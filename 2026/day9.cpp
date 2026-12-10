@@ -21,14 +21,7 @@
 #include "utilities.h"
 #include "grid.h"
 #include "ranges.h"
-
-template <>
-struct std::hash<aoc::position> {
-    size_t operator()(const aoc::position &p) const noexcept {
-        //This will work for this problem.
-        return p.x * 1000 + p.y;
-    }
-};
+#include "hash_functions.h"
 
 namespace {
 
