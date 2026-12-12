@@ -55,8 +55,8 @@ namespace aoc {
         int x = 0;
         int y = 0;
 
-        [[nodiscard]] bool operator==(const position& rhs) const = default;
-        [[nodiscard]] auto operator<=>(const position& rhs) const = default;
+        [[nodiscard]] constexpr bool operator==(const position& rhs) const = default;
+        [[nodiscard]] constexpr auto operator<=>(const position& rhs) const = default;
 
         position &operator+=(velocity v) noexcept {
             x += v.dx;
